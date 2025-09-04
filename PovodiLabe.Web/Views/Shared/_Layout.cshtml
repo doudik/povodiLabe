@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Povodí Labe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sanitize.css@13.0.0/sanitize.css" />
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+        header { background: #0b3d91; color: #fff; padding: 12px 16px; }
+        header a { color: #fff; text-decoration: none; }
+        main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        thead th { position: sticky; top: 0; background: #0b3d91; color: #fff; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #e7eaf0; text-align: left; }
+        tbody tr:nth-child(odd) { background: #fbfdff; }
+        tbody tr:nth-child(even) { background: #f5f8ff; }
+        tbody tr:hover { background: #eaf2ff; }
+        td a { color: #0b3d91; }
+        .chip { display: inline-inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; line-height: 1; border: 1px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,0.02) inset; }
+        .chip.up { background: #cfe8ff; color: #08306b; border-color: #8ec2ff; }
+        .chip.down { background: #ffd6db; color: #7f0a18; border-color: #ff9aaa; }
+        .chip.steady { background: #d7f5df; color: #155d2a; border-color: #96e0aa; }
+        .legend { color: #1b2430; }
+        .legend .chip { vertical-align: middle; }
+        @@media (prefers-color-scheme: dark) {
+            body { background: #0b1020; color: #e6e9f0; }
+            header { background: #0b3d91; }
+            main { color: #e6e9f0; }
+            thead th { background: #0b3d91; }
+            th, td { border-bottom-color: #223049; }
+            tbody tr:nth-child(odd) { background: #141c2e; }
+            tbody tr:nth-child(even) { background: #101728; }
+            tbody tr:hover { background: #1a2540; }
+            td a { color: #8ab4ff; }
+            .chip { box-shadow: none; }
+            .chip.up { background: #1e3a5f; color: #e6f0ff; border-color: #32517a; }
+            .chip.down { background: #4b1220; color: #ffdbe0; border-color: #6a1e31; }
+            .chip.steady { background: #113822; color: #d7ffe2; border-color: #22543a; }
+            .legend { color: #e6e9f0; }
+        }
+        footer { color: #667; text-align: center; padding: 20px 0; font-size: 12px; }
+    </style>
+    @RenderSection("Styles", required: false)
+    @RenderSection("HeadScripts", required: false)
+    <script>document.documentElement.lang = 'cs';</script>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0b3d91">
+</head>
+<body>
+    <header>
+        <a href="@Url.Action("Index", "Stations")"><strong>Povodí Labe</strong> – aktuální hladiny</a>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>
+        Data jsou ilustrativní. Lze napojit na CHMI/PLab API, pokud je k dispozici.
+    </footer>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
+
